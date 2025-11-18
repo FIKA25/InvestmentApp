@@ -33,11 +33,26 @@ namespace CurrentValue
                 Console.WriteLine("This is not the correct transaction type");
             }
 
+            // End of CV assignmnet
+
+            // Start of PL assignment
+            if (transType == "Sell")
+            {
+                Console.WriteLine("Please provide sell price");
+                var priceTrade = new PvCalculator();
+                int priceTrade2 = priceTrade.CalculationPV();
+                var PL = ((priceTrade2 - trade_price) * nominal);
+                var wynik = PL > 0 ? $"Your Profit = {PL}" : $"Your loss = {PL}";
+                Console.WriteLine(wynik);
+            }
+            else
+            {
+                Console.WriteLine("I can't calculate PV for buy trade");
+            }
+
+            // End of PL assignment
             Console.ReadKey();
 
-            // End of CV assignmnet
-            
-            // Start of PL assignment
 
 
         }
